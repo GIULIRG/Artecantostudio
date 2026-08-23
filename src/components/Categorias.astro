@@ -1,0 +1,36 @@
+---
+const categorias = [
+  {
+    titulo: "Clases Individuales",
+    descripcion: "Atención personalizada para desarrollar tu máximo potencial vocal."
+  },
+  {
+    titulo: "Talleres Grupales",
+    descripcion: "Aprendizaje compartido y ensamble vocal en un ambiente de apoyo."
+  },
+  {
+    titulo: "Clases Online",
+    descripcion: "Entrenamiento de calidad desde cualquier parte del mundo."
+  },
+  {
+    titulo: "Técnica Vocal",
+    descripcion: "Fundamentos sólidos para una voz sana y versátil."
+  }
+];
+---
+<section class="py-24 bg-[var(--bg-deep)] relative z-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-stagger-group">
+      {categorias.map((cat, i) => (
+        <div class="group bg-[var(--bg-card)] border border-[var(--border)] rounded p-8 transition-all duration-300 hover:border-[var(--accent)] hover:-translate-y-1">
+          <!-- ← REEMPLAZAR: Cambiar el placeholder por un SVG real -->
+          <div class="w-14 h-14 rounded-sm border-2 border-dashed border-[rgba(139,58,158,0.4)] flex items-center justify-center mb-6 text-[10px] text-[var(--accent-light)] uppercase tracking-wider bg-[rgba(61,26,110,0.1)]">
+            ÍCONO
+          </div>
+          <h3 class="text-2xl font-cormorant font-semibold mb-3 group-hover:text-[var(--accent-light)] transition-colors">{cat.titulo}</h3>
+          <p class="font-inter font-light text-[var(--muted)] text-sm leading-relaxed">{cat.descripcion}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

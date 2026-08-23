@@ -1,0 +1,52 @@
+---
+const testimonios = [
+  {
+    texto: "Desde que empecé las clases con Daniel mi voz cambió por completo. Logré llegar a notas que antes me parecían imposibles sin lastimarme.",
+    nombre: "María F.",
+    rol: "Alumna presencial"
+  },
+  {
+    texto: "Un profesional increíble. La técnica que enseña es sólida y las clases son dinámicas. 100% recomendado si querés tomarte el canto en serio.",
+    nombre: "Julián R.",
+    rol: "Músico / Cantante"
+  },
+  {
+    texto: "Tomo clases online desde hace un año y siento que avanzo en cada encuentro. Su forma de explicar la técnica hace que todo sea más fácil de entender.",
+    nombre: "Sofía L.",
+    rol: "Alumna online"
+  }
+];
+---
+<section id="testimonios" class="py-24 bg-[var(--bg-mid)]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 animate-on-scroll">
+      <p class="text-[0.72rem] tracking-[0.2em] uppercase text-[var(--accent-light)] font-inter font-medium mb-4">Experiencias</p>
+      <h2 class="text-4xl md:text-5xl font-cormorant font-semibold mb-6">Lo que dicen <span class="italic text-[var(--accent-light)]">mis alumnos</span></h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-stagger-group">
+      {testimonios.map((test) => (
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] p-8 rounded-sm">
+          <div class="flex gap-1 mb-6">
+            {[1,2,3,4,5].map(() => (
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="var(--accent-light)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            ))}
+          </div>
+          <p class="font-cormorant italic text-lg leading-relaxed text-[var(--cream)] mb-8 opacity-90">
+            "{test.texto}"
+          </p>
+          <div class="flex items-center gap-4">
+            <!-- ← REEMPLAZAR: Reemplazar el div inferior por la foto del alumno (opcional) -->
+            <div class="w-10 h-10 rounded-full border-2 border-dashed border-[rgba(139,58,158,0.4)] flex items-center justify-center bg-[rgba(61,26,110,0.1)] text-[8px] text-[var(--accent-light)] uppercase">
+              Foto
+            </div>
+            <div>
+              <p class="font-inter font-medium text-[var(--cream)] text-sm">{test.nombre}</p>
+              <p class="font-inter font-light text-[var(--muted)] text-xs">{test.rol}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

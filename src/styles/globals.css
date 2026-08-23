@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: 'Inter', sans-serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+}
+
+@layer base {
+  :root {
+    --bg-deep:       #0a080f;   /* negro profundo — fondo principal */
+    --bg-mid:        #120a1e;   /* violeta casi negro — secciones alternas */
+    --bg-card:       #1a0f2e;   /* violeta oscuro — cards y paneles */
+    --violet-core:   #3d1a6e;   /* violeta medio — el corazón del logo */
+    --accent:        #8b3a9e;   /* rosa-violeta — único color de acento */
+    --accent-light:  #b060c8;   /* acento claro — hover, highlights */
+    --cream:         #f0edf5;   /* blanco con tinte violeta — texto principal */
+    --muted:         #7a6d8a;   /* gris-violeta — texto secundario */
+    --border:        rgba(139,58,158,0.2); /* borde sutil con acento */
+  }
+}
+
+@utility bg-radial-gradient {
+  background: radial-gradient(ellipse at center, var(--violet-core) 0%, var(--bg-card) 50%, var(--bg-deep) 100%);
+}
+
+@utility bg-radial-gradient-hero {
+  background: radial-gradient(ellipse at 60% 50%, rgba(61,26,110,0.7) 0%, rgba(10,8,15,0.95) 70%);
+}
+
+@utility bg-radial-gradient-band {
+  background: radial-gradient(ellipse at center, var(--violet-core) 0%, var(--bg-deep) 100%);
+}
+
+@utility placeholder-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border: 2px dashed rgba(139, 58, 158, 0.35);
+  background: rgba(61, 26, 110, 0.1);
+  border-radius: 4px;
+  color: #7a6d8a;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* App base styles */
+body {
+  background-color: var(--bg-deep);
+  color: var(--cream);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: white;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant);
+  color: var(--cream);
+}

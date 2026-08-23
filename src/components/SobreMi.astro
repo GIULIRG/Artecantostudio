@@ -1,0 +1,61 @@
+---
+import { siteConfig } from '../config';
+
+const highlights = [
+  "Técnica vocal italiana y contemporánea",
+  "Presencial en Rosario y online para todo el país",
+  "Preparación para audiciones, conciertos y grabaciones",
+  "Atención personalizada"
+];
+---
+<section id="sobre-mi" class="py-32 bg-[var(--bg-mid)]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <!-- Columna Foto -->
+      <div class="relative animate-on-scroll">
+        <!-- Decoración marco -->
+        <div class="absolute inset-0 border border-[var(--accent)] translate-x-4 translate-y-4 rounded-sm"></div>
+        
+        <!-- Foto Placeholder -->
+        <!-- ← REEMPLAZAR: Cambiar este div por la foto real de Daniel Rigoli -->
+        <div class="relative z-10 w-full aspect-[4/5] flex flex-col items-center justify-center border-2 border-dashed border-[rgba(139,58,158,0.35)] bg-[var(--bg-card)] text-[var(--muted)] text-xs tracking-widest uppercase rounded-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-4 opacity-50"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Foto de {siteConfig.coach}
+        </div>
+      </div>
+      
+      <!-- Columna Texto -->
+      <div class="animate-stagger-group">
+        <p class="text-[0.72rem] tracking-[0.2em] uppercase text-[var(--accent-light)] font-inter font-medium mb-4">
+          Conocé a tu Coach
+        </p>
+        
+        <h2 class="text-4xl md:text-5xl font-cormorant font-semibold mb-6">
+          <span class="italic text-[var(--accent-light)]">{siteConfig.coach}</span>, <br/>
+          {siteConfig.rol}
+        </h2>
+        
+        <div class="h-[1px] w-12 bg-[var(--accent)] mb-8"></div>
+        
+        <p class="font-inter font-light text-[var(--cream)] opacity-80 mb-8 leading-relaxed">
+          Con años de experiencia guiando a cantantes en su desarrollo, mi enfoque se centra en descubrir tu voz auténtica, brindándote las herramientas técnicas necesarias para cantar con libertad, potencia y sin tensiones.
+        </p>
+        
+        <ul class="space-y-4 mb-10">
+          {highlights.map(item => (
+            <li class="flex items-start gap-3">
+              <span class="text-[var(--accent-light)] mt-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"></circle></svg>
+              </span>
+              <span class="font-inter font-light text-[var(--cream)] opacity-90">{item}</span>
+            </li>
+          ))}
+        </ul>
+        
+        <a href="#contacto" class="inline-flex items-center justify-center px-8 py-3.5 border border-[var(--accent)] text-[var(--cream)] text-sm font-medium rounded-sm hover:bg-[rgba(139,58,158,0.1)] transition-colors">
+          Comenzá tu entrenamiento
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

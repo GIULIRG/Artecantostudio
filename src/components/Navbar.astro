@@ -1,0 +1,49 @@
+---
+---
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent border-b border-transparent py-4">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2">
+      <!-- ← REEMPLAZAR: Reemplazar el siguiente div con la imagen del logo -->
+      <div class="w-12 h-12 border-2 border-dashed border-[rgba(139,58,158,0.4)] flex items-center justify-center text-[10px] text-[var(--accent-light)] font-medium rounded-full">
+        LOGO
+      </div>
+    </a>
+    
+    <!-- Navigation (Desktop) -->
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--cream)]">
+      <a href="#inicio" class="hover:text-[var(--accent-light)] transition-colors">Inicio</a>
+      <a href="#sobre-mi" class="hover:text-[var(--accent-light)] transition-colors">Sobre mí</a>
+      <a href="#servicios" class="hover:text-[var(--accent-light)] transition-colors">Servicios</a>
+      <a href="#testimonios" class="hover:text-[var(--accent-light)] transition-colors">Testimonios</a>
+      <a href="#contacto" class="hover:text-[var(--accent-light)] transition-colors">Contacto</a>
+    </nav>
+    
+    <!-- CTA -->
+    <div class="hidden md:block">
+      <a href="#contacto" class="inline-flex items-center justify-center px-6 py-2 bg-[var(--accent)] text-white text-sm font-medium rounded-sm hover:bg-[var(--accent-light)] transition-colors">
+        Reservá tu clase
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button (Optional, not strictly requested but good for responsive) -->
+    <button class="md:hidden text-[var(--cream)]" aria-label="Abrir menú">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar?.classList.remove('bg-transparent', 'border-transparent', 'py-4');
+      navbar?.classList.add('bg-[rgba(10,8,15,0.85)]', 'backdrop-blur-[20px]', 'border-[var(--border)]', 'py-3');
+    } else {
+      navbar?.classList.add('bg-transparent', 'border-transparent', 'py-4');
+      navbar?.classList.remove('bg-[rgba(10,8,15,0.85)]', 'backdrop-blur-[20px]', 'border-[var(--border)]', 'py-3');
+    }
+  });
+</script>
