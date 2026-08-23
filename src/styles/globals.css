@@ -63,3 +63,24 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-cormorant);
   color: var(--cream);
 }
+
+/* Animaciones fluidas para fondos (tipo orbe/iluminación) */
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(40px, -50px) scale(1.15); }
+  66% { transform: translate(-20px, 30px) scale(0.85); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@utility animate-blob {
+  animation: blob 15s infinite alternate ease-in-out;
+}
+
+@utility animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+@utility animation-delay-4000 {
+  animation-delay: 4s;
+}
+
