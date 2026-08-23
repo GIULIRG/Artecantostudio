@@ -11,7 +11,7 @@ import { siteConfig } from '../config';
       <img id="hero-img-3" src="/hero3.jpg" alt="Alumnos cantando 3" class="absolute inset-0 w-full h-full object-cover object-[center_30%] transition-opacity duration-1000 opacity-0" />
       
       <!-- Oscurecimiento para celulares (para que se lea el texto) -->
-      <div class="absolute inset-0 bg-[var(--bg-deep)] opacity-[0.82] lg:hidden"></div>
+      <div class="absolute inset-0 bg-[var(--bg-deep)] opacity-60 lg:hidden"></div>
       
       <!-- Degradado para escritorio (difumina la foto con el fondo negro a la izquierda) -->
       <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-[var(--bg-deep)] via-[rgba(10,8,15,0.7)] to-transparent w-[60%]"></div>
@@ -26,7 +26,7 @@ import { siteConfig } from '../config';
   </div>
 
   <!-- Contenido de Texto -->
-  <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-12 lg:py-24 animate-stagger-group">
+  <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-12 lg:py-24 animate-stagger-group drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] lg:drop-shadow-none">
     <div class="max-w-2xl text-center md:text-left mx-auto md:mx-0">
       <p class="text-[0.72rem] tracking-[0.2em] uppercase text-[var(--accent-light)] font-inter font-medium mb-6 animate-on-scroll opacity-0 translate-y-4">
         {siteConfig.hero_eyebrow}
