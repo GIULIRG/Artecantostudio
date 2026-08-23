@@ -2,7 +2,7 @@ export const siteConfig = {
   nombre: "ArteCanto Estudio",
   coach: "Daniel Rigoli",
   rol: "Vocal Coach",
-  telefono: "153-683393",
+  telefono: "+54 9 3416 94-9900",
   instagram_estudio: "artecantoestudio",
   instagram_personal: "daniel_rigoli_entrenador_vocal",
   ciudad: "Rosario, Santa Fe",

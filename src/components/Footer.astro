@@ -8,10 +8,7 @@ import { siteConfig } from '../config';
       <!-- Brand -->
       <div>
         <a href="/" class="flex items-center gap-2 mb-6">
-          <!-- ← REEMPLAZAR: Reemplazar por tu logo pequeño o texto -->
-          <div class="w-10 h-10 border-2 border-dashed border-[rgba(139,58,158,0.4)] flex items-center justify-center text-[8px] text-[var(--accent-light)] font-medium rounded-full">
-            LOGO
-          </div>
+          <img src="/logo.jpg" alt="Logo ArteCanto Estudio" class="w-10 h-10 rounded-sm object-cover" />
           <span class="font-cormorant text-xl font-semibold">{siteConfig.nombre}</span>
         </a>
         <p class="font-inter font-light text-[var(--muted)] text-sm mb-6 leading-relaxed">
@@ -20,7 +17,7 @@ import { siteConfig } from '../config';
         
         <div class="flex items-center gap-4">
           <!-- Instagram -->
-          <a href={`https://instagram.com/${siteConfig.instagram_estudio}`} target="_blank" rel="noopener noreferrer" class="text-[var(--muted)] hover:text-[var(--accent-light)] transition-colors">
+          <a href={`https://instagram.com/${siteConfig.instagram_personal}`} target="_blank" rel="noopener noreferrer" class="text-[var(--muted)] hover:text-[var(--accent-light)] transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
           <!-- Facebook (Opcional, ← REEMPLAZAR: link) -->
@@ -63,8 +60,8 @@ import { siteConfig } from '../config';
           <li class="font-inter font-light text-sm text-[var(--muted)]">{siteConfig.ciudad}</li>
           <li class="font-inter font-light text-sm text-[var(--muted)]">{siteConfig.telefono}</li>
           <li class="font-inter font-light text-sm text-[var(--muted)]">
-            <a href={`https://instagram.com/${siteConfig.instagram_estudio}`} class="hover:text-[var(--accent-light)] transition-colors">
-              @{siteConfig.instagram_estudio}
+            <a href={`https://instagram.com/${siteConfig.instagram_personal}`} class="hover:text-[var(--accent-light)] transition-colors">
+              @{siteConfig.instagram_personal}
             </a>
           </li>
         </ul>
