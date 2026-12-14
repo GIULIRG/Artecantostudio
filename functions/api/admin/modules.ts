@@ -1,4 +1,5 @@
 import { requireAdmin } from '../../lib/admin-auth.ts';
+import { logAudit } from '../../lib/audit.ts';
 import { json, readJsonBody, sanitizeText } from '../../lib/http.ts';
 import { DEFAULT_COURSE_ID, type Env } from '../../lib/types.ts';
 
@@ -22,6 +23,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     .bind(id, DEFAULT_COURSE_ID, orden, titulo, descripcion)
     .run();
 
+  await logAudit(env, request, { userId: auth.user.id, actorEmail: auth.user.email, action: 'admin.module_created', details: `id=${id} titulo=${titulo}` });
   return json({ ok: true, id }, 201);
 };
 
@@ -43,6 +45,7 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env }) => {
     .bind(orden, titulo, descripcion, id)
     .run();
 
+  await logAudit(env, request, { userId: auth.user.id, actorEmail: auth.user.email, action: 'admin.module_updated', details: `id=${id}` });
   return json({ ok: true });
 };
 
@@ -57,5 +60,6 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   await env.DB.prepare('DELETE FROM modules WHERE id = ?').bind(id).run();
+  await logAudit(env, request, { userId: auth.user.id, actorEmail: auth.user.email, action: 'admin.module_deleted', details: `id=${id}` });
   return json({ ok: true });
 };

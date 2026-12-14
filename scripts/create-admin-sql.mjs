@@ -38,7 +38,7 @@ const hashHex = Buffer.from(derivedBits).toString('hex');
 
 const esc = (v) => v.replace(/'/g, "''");
 
-const sql = `INSERT INTO users (id, email, nombre, password_hash, salt, rol) VALUES ('${esc(id)}', '${esc(email)}', '${esc(nombre)}', '${hashHex}', '${saltHex}', 'admin') ON CONFLICT(email) DO UPDATE SET nombre = excluded.nombre, password_hash = excluded.password_hash, salt = excluded.salt, rol = 'admin';`;
+const sql = `INSERT INTO users (id, email, nombre, password_hash, salt, rol, email_verified) VALUES ('${esc(id)}', '${esc(email)}', '${esc(nombre)}', '${hashHex}', '${saltHex}', 'admin', 1) ON CONFLICT(email) DO UPDATE SET nombre = excluded.nombre, password_hash = excluded.password_hash, salt = excluded.salt, rol = 'admin', email_verified = 1;`;
 
 console.log('\nEjecutá este comando para crear/actualizar el admin en tu base D1 remota:\n');
 console.log(`npx wrangler d1 execute daniel-rigoli-db --remote --command "${sql}"\n`);

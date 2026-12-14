@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botón de Arrepentimiento | Daniel Rigoli · Vocal Coach</title>
+  <meta name="description" content="Solicitá la revocación de tu compra dentro de los 10 días corridos (Resolución 424/2020 · art. 34 Ley 24.240) sin registro previo." />
+  <link rel="icon" type="image/png" href="/img/logo-circular.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/platform.css" />
+</head>
+<body class="page-shell">
+  <header id="header" class="site-header is-solid">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo"><img src="/img/logo-blanco.png" alt="Daniel Rigoli · Vocal Coach" class="brand-logo-img" width="160" height="83" /></a>
+      <a href="/" class="btn btn-ghost btn-sm">Volver al inicio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-section">
+      <div class="container">
+        <div class="auth-card auth-card-wide">
+          <p class="eyebrow">RESOLUCIÓN 424/2020 · ART. 34 LEY 24.240</p>
+          <h1 class="auth-title">BOTÓN DE ARREPENTIMIENTO</h1>
+          <p class="auth-sub">
+            Podés solicitar la cancelación y el reintegro de tu compra dentro de los <strong>10 días corridos</strong> sin necesidad de iniciar sesión ni realizar trámites previos. Te entregaremos un código de trámite en pantalla y por mail.
+          </p>
+
+          <form id="refund-form" class="form-stack">
+            <div class="field">
+              <label for="ref-nombre">Nombre y apellido</label>
+              <input id="ref-nombre" name="nombre" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Tu nombre completo" />
+            </div>
+
+            <div class="field">
+              <label for="ref-email">Mail utilizado en la compra</label>
+              <input id="ref-email" name="email" type="email" required autocomplete="email" placeholder="tu@mail.com" />
+            </div>
+
+            <div class="field">
+              <label for="ref-operacion">Número de operación de Mercado Pago (opcional)</label>
+              <input id="ref-operacion" name="operacion" type="text" maxlength="80" placeholder="Ej: 1234567890" />
+            </div>
+
+            <div class="field">
+              <label for="ref-motivo">Motivo (opcional)</label>
+              <textarea id="ref-motivo" name="motivo" rows="3" maxlength="500" placeholder="No es obligatorio indicar un motivo"></textarea>
+            </div>
+
+            <div id="turnstile-widget" class="turnstile-box"></div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Enviar solicitud de arrepentimiento</button>
+          </form>
+
+          <div id="refund-feedback" class="form-feedback" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <div class="footer-legal-links">
+          <a href="/">Inicio</a>
+          <a href="/terminos.html">Términos y condiciones</a>
+          <a href="/privacidad.html">Privacidad</a>
+          <a href="/cookies.html">Cookies</a>
+          <a href="https://autogestion.produccion.gob.ar/consumidores" target="_blank" rel="noopener noreferrer">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a>
+        </div>
+        <p>© 2026 Daniel Rigoli Vocal Coach</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/arrepentimiento.js" defer></script>
+</body>
+</html>

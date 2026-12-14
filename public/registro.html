@@ -42,12 +42,13 @@
 
             <div class="field">
               <label for="reg-pass">Contraseña</label>
-              <input id="reg-pass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres" />
+              <input id="reg-pass" name="password" type="password" required minlength="10" autocomplete="new-password" placeholder="Mínimo 10 caracteres" />
+              <span class="field-hint">Elegí al menos 10 caracteres y evitá claves comunes.</span>
             </div>
 
             <div class="field">
               <label for="reg-pass2">Repetí tu contraseña</label>
-              <input id="reg-pass2" name="passwordConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Volvé a escribir tu contraseña" />
+              <input id="reg-pass2" name="passwordConfirm" type="password" required minlength="10" autocomplete="new-password" placeholder="Volvé a escribir tu contraseña" />
             </div>
 
             <div id="turnstile-widget" class="turnstile-box"></div>

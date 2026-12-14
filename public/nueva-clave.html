@@ -32,12 +32,13 @@
           <form id="reset-form" class="form-stack">
             <div class="field">
               <label for="new-pass">Nueva contraseña</label>
-              <input id="new-pass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres" />
+              <input id="new-pass" name="password" type="password" required minlength="10" autocomplete="new-password" placeholder="Mínimo 10 caracteres" />
+              <span class="field-hint">Mínimo 10 caracteres. Evitá contraseñas comunes.</span>
             </div>
 
             <div class="field">
               <label for="new-pass2">Repetí la nueva contraseña</label>
-              <input id="new-pass2" name="passwordConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Volvé a escribirla" />
+              <input id="new-pass2" name="passwordConfirm" type="password" required minlength="10" autocomplete="new-password" placeholder="Volvé a escribirla" />
             </div>
 
             <button type="submit" class="btn btn-primary btn-block btn-lg">Guardar nueva clave</button>

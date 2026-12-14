@@ -27,6 +27,8 @@
   const studentsBody = document.getElementById('admin-students-body');
   const purchasesBody = document.getElementById('admin-purchases-body');
   const waitlistBody = document.getElementById('admin-waitlist-body');
+  const refundsBody = document.getElementById('admin-refunds-body');
+  const auditBody = document.getElementById('admin-audit-body');
 
   let state = null;
 
@@ -242,6 +244,68 @@
             )
             .join('')
         : '<tr><td colspan="2">Todavía no hay correos en la lista de espera.</td></tr>';
+    }
+
+    // 8. Arrepentimientos
+    if (refundsBody) {
+      const refunds = state.refunds || [];
+      refundsBody.innerHTML = refunds.length
+        ? refunds
+            .map((r) => {
+              const isResolved = r.estado === 'resolved';
+              return `
+                <tr>
+                  <td><strong>${window.DR.escapeHtml(r.codigo)}</strong><br/><span class="field-hint">${new Date(r.fecha).toLocaleDateString('es-AR')}</span></td>
+                  <td>${window.DR.escapeHtml(r.nombre)}<br/><span class="field-hint">${window.DR.escapeHtml(r.email)}</span></td>
+                  <td><span class="field-hint">Op: ${window.DR.escapeHtml(r.operacion || '-')}</span><br/>${window.DR.escapeHtml(r.motivo || '-')}</td>
+                  <td><span class="pill pill-${isResolved ? 'approved' : 'pending'}">${isResolved ? 'resuelto' : 'pendiente'}</span></td>
+                  <td>
+                    ${
+                      isResolved
+                        ? `<span class="field-hint">Resuelto</span>`
+                        : `<button type="button" class="btn btn-danger btn-sm" data-resolve-refund="${window.DR.escapeHtml(r.id)}">Marcar resuelto y quitar acceso</button>`
+                    }
+                  </td>
+                </tr>`;
+            })
+            .join('')
+        : '<tr><td colspan="5">No hay solicitudes de arrepentimiento.</td></tr>';
+
+      refundsBody.querySelectorAll('[data-resolve-refund]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const refundId = btn.getAttribute('data-resolve-refund');
+          if (!confirm('¿Marcar este trámite como resuelto y revocar el acceso al curso de esta persona?')) return;
+          try {
+            await window.DR.apiRequest('/api/admin/refunds', {
+              method: 'POST',
+              body: { refundId, revokeAccess: true },
+            });
+            notify('Solicitud marcada como resuelta y acceso actualizado.');
+            await loadOverview();
+          } catch (err) {
+            notify(err.message, false);
+          }
+        });
+      });
+    }
+
+    // 9. Auditoría
+    if (auditBody) {
+      const logs = state.auditLogs || [];
+      auditBody.innerHTML = logs.length
+        ? logs
+            .map(
+              (a) => `
+              <tr>
+                <td>${new Date(a.fecha).toLocaleString('es-AR')}</td>
+                <td><strong>${window.DR.escapeHtml(a.action)}</strong></td>
+                <td>${window.DR.escapeHtml(a.actor_email || '-')}</td>
+                <td>${window.DR.escapeHtml(a.ip || '-')}</td>
+                <td class="field-hint">${window.DR.escapeHtml(a.details || '-')}</td>
+              </tr>`
+            )
+            .join('')
+        : '<tr><td colspan="5">Todavía no hay eventos registrados.</td></tr>';
     }
   }
 

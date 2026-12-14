@@ -207,6 +207,42 @@ window.DR = (() => {
     };
   }
 
+  /**
+   * Aviso simple e informativo de cookies técnicas necesarias (no rastrea ni guarda nada sensible)
+   */
+  function initCookieNotice() {
+    try {
+      if (localStorage.getItem('dr_cookie_notice_ok') === '1') return;
+    } catch {
+      return;
+    }
+
+    const banner = document.createElement('aside');
+    banner.className = 'cookie-banner';
+    banner.setAttribute('aria-label', 'Aviso de cookies');
+    banner.innerHTML = `
+      <span>
+        Usamos solo cookies técnicas necesarias de sesión y seguridad. <a href="/cookies.html">Ver política de cookies</a>.
+      </span>
+      <button type="button" class="btn btn-outline btn-sm">Entendido</button>
+    `;
+    banner.querySelector('button')?.addEventListener('click', () => {
+      try {
+        localStorage.setItem('dr_cookie_notice_ok', '1');
+      } catch {
+        // noop
+      }
+      banner.remove();
+    });
+    document.body.appendChild(banner);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCookieNotice);
+  } else {
+    initCookieNotice();
+  }
+
   return {
     getSession,
     apiRequest,

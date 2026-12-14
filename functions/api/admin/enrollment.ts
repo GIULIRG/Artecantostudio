@@ -1,4 +1,5 @@
 import { requireAdmin } from '../../lib/admin-auth.ts';
+import { logAudit } from '../../lib/audit.ts';
 import { json, readJsonBody, sanitizeText } from '../../lib/http.ts';
 import { DEFAULT_COURSE_ID, type Env } from '../../lib/types.ts';
 
@@ -27,6 +28,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   )
     .bind(userId, DEFAULT_COURSE_ID, estado, now)
     .run();
+
+  await logAudit(env, request, {
+    userId: auth.user.id,
+    actorEmail: auth.user.email,
+    action: estado === 'active' ? 'admin.enrollment_granted' : 'admin.enrollment_revoked',
+    details: `targetUser=${userId}`,
+  });
 
   return json({ ok: true, userId, estado });
 };

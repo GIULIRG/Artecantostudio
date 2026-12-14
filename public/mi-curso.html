@@ -97,8 +97,59 @@
         <!-- Lista de módulos y clases -->
         <aside id="lesson-sidebar" class="lesson-sidebar" aria-label="Módulos y clases del curso"></aside>
       </section>
+
+      <!-- Privacidad y derechos del alumno (Ley 25.326 + Res. 424/2020) -->
+      <section class="container" style="padding-bottom: 3.5rem;">
+        <div class="privacy-panel">
+          <p class="eyebrow">MI CUENTA Y PRIVACIDAD (LEY 25.326)</p>
+          <h2 class="card-title">GESTIONÁ TUS DATOS PERSONALES</h2>
+          <p class="body-text" style="margin-bottom:0;">
+            Podés descargar una copia de todos tus datos en formato JSON, ejercer el derecho de arrepentimiento dentro de los 10 días corridos o solicitar la eliminación de tu cuenta.
+          </p>
+          <div class="privacy-actions">
+            <a href="/api/student/export-data" class="btn btn-outline btn-sm">Descargar mis datos (JSON)</a>
+            <a href="/arrepentimiento.html" class="btn btn-outline btn-sm">Botón de arrepentimiento</a>
+            <button id="open-delete-account-btn" type="button" class="btn btn-danger btn-sm">Eliminar mi cuenta</button>
+          </div>
+
+          <form id="delete-account-form" class="delete-account-box form-stack" hidden>
+            <p class="body-text" style="margin-bottom:0; color:#FFE4E6;">
+              <strong>Atención:</strong> esta acción elimina tus datos personales, progreso y acceso al curso. Solo se conservan registros contables mínimos de compra sin datos personales innecesarios según exige la ley argentina.
+            </p>
+            <div class="field">
+              <label for="del-pass">Ingresá tu contraseña actual</label>
+              <input id="del-pass" name="password" type="password" required autocomplete="current-password" />
+            </div>
+            <div class="field">
+              <label for="del-confirm">Escribí <strong>ELIMINAR</strong> para confirmar</label>
+              <input id="del-confirm" name="confirm" type="text" required placeholder="ELIMINAR" />
+            </div>
+            <div class="privacy-actions" style="margin-top:0;">
+              <button type="submit" class="btn btn-danger btn-sm">Confirmar eliminación definitiva</button>
+              <button id="cancel-delete-account-btn" type="button" class="btn btn-ghost btn-sm">Cancelar</button>
+            </div>
+            <div id="delete-account-feedback" class="form-feedback" hidden></div>
+          </form>
+        </div>
+      </section>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <div class="footer-legal-links">
+          <a href="/">Inicio</a>
+          <a href="/terminos.html">Términos y condiciones</a>
+          <a href="/privacidad.html">Privacidad</a>
+          <a href="/cookies.html">Política de cookies</a>
+          <a href="/arrepentimiento.html" class="footer-arrepentimiento">Botón de arrepentimiento</a>
+          <a href="https://autogestion.produccion.gob.ar/consumidores" target="_blank" rel="noopener noreferrer">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a>
+        </div>
+        <p>© 2026 Daniel Rigoli Vocal Coach</p>
+      </div>
+    </div>
+  </footer>
 
   <script src="/js/api.js" defer></script>
   <script src="/js/mi-curso.js" defer></script>

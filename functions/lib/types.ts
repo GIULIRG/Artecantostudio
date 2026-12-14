@@ -7,6 +7,8 @@ export interface Env {
   STREAM_CUSTOMER_SUBDOMAIN?: string;
   TURNSTILE_SITE_KEY?: string;
   RESEND_FROM_EMAIL?: string;
+  ADMIN_EMAIL?: string;
+  CF_ACCESS_ENABLED?: string;
   MP_SANDBOX?: string;
 
   // Secretos (Cloudflare Pages Secrets / .dev.vars)
@@ -26,6 +28,8 @@ export interface UserRow {
   password_hash: string;
   salt: string;
   rol: 'student' | 'admin';
+  email_verified: number;
+  deleted_at: string | null;
   creado: string;
 }
 
@@ -34,7 +38,10 @@ export interface PublicUser {
   email: string;
   nombre: string;
   rol: 'student' | 'admin';
+  emailVerified: boolean;
 }
+
+export const CURRENT_TERMS_VERSION = '2026-01';
 
 export interface CourseRow {
   id: string;

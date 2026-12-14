@@ -55,6 +55,8 @@
           <button type="button" class="admin-tab" data-tab="tab-alumnos">Alumnos y accesos</button>
           <button type="button" class="admin-tab" data-tab="tab-compras">Compras</button>
           <button type="button" class="admin-tab" data-tab="tab-waitlist">Lista de espera</button>
+          <button type="button" class="admin-tab" data-tab="tab-refunds">Arrepentimientos</button>
+          <button type="button" class="admin-tab" data-tab="tab-audit">Auditoría</button>
         </div>
 
         <!-- TAB 1: Curso y precio -->
@@ -210,6 +212,45 @@
                 </tr>
               </thead>
               <tbody id="admin-waitlist-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 6: Arrepentimientos (Res. 424/2020) -->
+        <div id="tab-refunds" class="admin-panel" hidden>
+          <h2 class="card-title">SOLICITUDES DE ARREPENTIMIENTO (RES. 424/2020)</h2>
+          <p class="field-hint" style="margin-bottom:1rem;">Al marcar una solicitud como resuelta, también se revoca automáticamente el acceso al curso de esa cuenta (si existe). Recordá procesar la devolución del dinero en tu panel de Mercado Pago.</p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Solicitante</th>
+                  <th>Operación / Motivo</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="admin-refunds-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 7: Registro de Auditoría -->
+        <div id="tab-audit" class="admin-panel" hidden>
+          <h2 class="card-title">REGISTRO DE AUDITORÍA DE SEGURIDAD</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Acción</th>
+                  <th>Usuario / Mail</th>
+                  <th>IP</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody id="admin-audit-body"></tbody>
             </table>
           </div>
         </div>

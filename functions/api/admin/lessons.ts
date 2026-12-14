@@ -1,4 +1,5 @@
 import { requireAdmin } from '../../lib/admin-auth.ts';
+import { logAudit } from '../../lib/audit.ts';
 import { json, readJsonBody, sanitizeText } from '../../lib/http.ts';
 import type { Env } from '../../lib/types.ts';
 
@@ -36,6 +37,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     .bind(id, moduleId, orden, titulo, descripcion, streamVideoId, pdfKey, pdfNombre)
     .run();
 
+  await logAudit(env, request, { userId: auth.user.id, actorEmail: auth.user.email, action: 'admin.lesson_created', details: `id=${id} titulo=${titulo}` });
   return json({ ok: true, id }, 201);
 };
 
@@ -89,5 +91,6 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   await env.DB.prepare('DELETE FROM lessons WHERE id = ?').bind(id).run();
+  await logAudit(env, request, { userId: auth.user.id, actorEmail: auth.user.email, action: 'admin.lesson_deleted', details: `id=${id}` });
   return json({ ok: true });
 };

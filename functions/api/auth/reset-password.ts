@@ -1,5 +1,8 @@
+import { logAudit } from '../../lib/audit.ts';
 import { hashPassword, sha256Hex } from '../../lib/crypto.ts';
+import { sendPasswordChangedAlert } from '../../lib/email.ts';
 import { json, readJsonBody } from '../../lib/http.ts';
+import { validatePasswordStrength } from '../../lib/password-policy.ts';
 import type { Env } from '../../lib/types.ts';
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -15,19 +18,23 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ error: 'El enlace de recuperación es inválido o venció.' }, 400);
   }
 
-  if (password.length < 8 || password.length > 128) {
-    return json({ error: 'La nueva contraseña debe tener al menos 8 caracteres.' }, 400);
-  }
-
   const tokenHash = await sha256Hex(rawToken);
   const resetRow = await env.DB.prepare(
-    'SELECT id, user_id, expira, usado FROM password_resets WHERE token_hash = ?'
+    `SELECT pr.id, pr.user_id, pr.expira, pr.usado, u.email, u.nombre
+     FROM password_resets pr
+     INNER JOIN users u ON u.id = pr.user_id
+     WHERE pr.token_hash = ?`
   )
     .bind(tokenHash)
-    .first<{ id: string; user_id: string; expira: string; usado: number }>();
+    .first<{ id: string; user_id: string; expira: string; usado: number; email: string; nombre: string }>();
 
   if (!resetRow || resetRow.usado === 1 || Date.parse(resetRow.expira) <= Date.now()) {
     return json({ error: 'El enlace de recuperación es inválido, ya fue usado o venció.' }, 400);
+  }
+
+  const passwordErr = validatePasswordStrength(password, resetRow.email);
+  if (passwordErr) {
+    return json({ error: passwordErr }, 400);
   }
 
   const { hash, salt } = await hashPassword(password);
@@ -36,9 +43,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     .bind(hash, salt, resetRow.user_id)
     .run();
 
-  // Marcar token como usado (un solo uso) y revocar todas las sesiones anteriores por seguridad
   await env.DB.prepare('UPDATE password_resets SET usado = 1 WHERE id = ?').bind(resetRow.id).run();
   await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(resetRow.user_id).run();
+
+  await sendPasswordChangedAlert(env, resetRow.email, resetRow.nombre);
+  await logAudit(env, request, {
+    userId: resetRow.user_id,
+    actorEmail: resetRow.email,
+    action: 'auth.password_changed',
+    details: 'Contraseña cambiada mediante enlace de recuperación',
+  });
 
   return json({ ok: true, message: 'Contraseña actualizada. Ya podés iniciar sesión.' });
 };

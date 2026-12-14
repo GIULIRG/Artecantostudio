@@ -34,11 +34,18 @@
 
       btn.disabled = true;
       try {
-        await window.DR.apiRequest('/api/auth/register', {
+        const res = await window.DR.apiRequest('/api/auth/register', {
           method: 'POST',
           body: { nombre, email, password, turnstileToken: turnstile.getToken() },
         });
-        window.location.href = safeNext || '/curso.html';
+        window.DR.showFeedback(
+          feedback,
+          res.message || 'Cuenta creada. Revisá tu correo para verificar tu email antes de comprar.',
+          true
+        );
+        setTimeout(() => {
+          window.location.href = safeNext || '/curso.html';
+        }, 1800);
       } catch (err) {
         window.DR.showFeedback(feedback, err.message, false);
         turnstile.reset();
@@ -150,5 +157,49 @@
         btn.disabled = false;
       }
     });
+  }
+
+  /* 5. VERIFICAR CORREO (/verificar-email.html) */
+  const verifyTitle = document.getElementById('verify-title');
+  if (verifyTitle) {
+    const verifyIcon = document.getElementById('verify-icon');
+    const verifySub = document.getElementById('verify-sub');
+    const verifyActions = document.getElementById('verify-actions');
+    const token = params.get('token') || '';
+
+    (async () => {
+      if (!token) {
+        if (verifyIcon) {
+          verifyIcon.className = 'status-icon status-error';
+          verifyIcon.textContent = '✕';
+        }
+        verifyTitle.textContent = 'ENLACE INVÁLIDO';
+        if (verifySub) verifySub.textContent = 'El enlace de verificación está incompleto o venció.';
+        if (verifyActions) verifyActions.hidden = false;
+        return;
+      }
+
+      try {
+        const res = await window.DR.apiRequest('/api/auth/verify-email', {
+          method: 'POST',
+          body: { token },
+        });
+        if (verifyIcon) {
+          verifyIcon.className = 'status-icon status-ok';
+          verifyIcon.textContent = '✓';
+        }
+        verifyTitle.textContent = '¡CORREO VERIFICADO!';
+        if (verifySub) verifySub.textContent = res.message;
+      } catch (err) {
+        if (verifyIcon) {
+          verifyIcon.className = 'status-icon status-error';
+          verifyIcon.textContent = '✕';
+        }
+        verifyTitle.textContent = 'NO SE PUDO VERIFICAR';
+        if (verifySub) verifySub.textContent = err.message;
+      } finally {
+        if (verifyActions) verifyActions.hidden = false;
+      }
+    })();
   }
 })();

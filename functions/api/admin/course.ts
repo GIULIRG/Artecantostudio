@@ -1,4 +1,5 @@
 import { requireAdmin } from '../../lib/admin-auth.ts';
+import { logAudit } from '../../lib/audit.ts';
 import { json, readJsonBody, sanitizeText } from '../../lib/http.ts';
 import { DEFAULT_COURSE_ID, type Env } from '../../lib/types.ts';
 
@@ -36,6 +37,13 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env }) => {
   )
     .bind(titulo, descripcion, precio, publicado, new Date().toISOString(), DEFAULT_COURSE_ID)
     .run();
+
+  await logAudit(env, request, {
+    userId: auth.user.id,
+    actorEmail: auth.user.email,
+    action: 'admin.course_updated',
+    details: `precio=${precio} publicado=${publicado}`,
+  });
 
   return json({ ok: true });
 };

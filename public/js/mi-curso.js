@@ -199,6 +199,42 @@
     }
   });
 
+  // Eliminar cuenta (Ley 25.326)
+  const openDeleteBtn = document.getElementById('open-delete-account-btn');
+  const cancelDeleteBtn = document.getElementById('cancel-delete-account-btn');
+  const deleteForm = document.getElementById('delete-account-form');
+  const deleteFeedback = document.getElementById('delete-account-feedback');
+
+  openDeleteBtn?.addEventListener('click', () => {
+    if (deleteForm) deleteForm.hidden = false;
+  });
+
+  cancelDeleteBtn?.addEventListener('click', () => {
+    if (deleteForm) {
+      deleteForm.hidden = true;
+      deleteForm.reset();
+    }
+  });
+
+  deleteForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = deleteForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    try {
+      await window.DR.apiRequest('/api/student/delete-account', {
+        method: 'POST',
+        body: {
+          password: deleteForm.password.value,
+          confirm: deleteForm.confirm.value.trim(),
+        },
+      });
+      window.location.href = '/';
+    } catch (err) {
+      window.DR.showFeedback(deleteFeedback, err.message, false);
+      btn.disabled = false;
+    }
+  });
+
   async function init() {
     const session = await window.DR.hydrateHeaderAuth();
     if (!session.authenticated) {

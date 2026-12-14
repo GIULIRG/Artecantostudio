@@ -9,6 +9,8 @@ SITE_URL = "https://danielrigoli.com"
 STREAM_CUSTOMER_SUBDOMAIN = "customer-REEMPLAZAR.cloudflarestream.com"
 TURNSTILE_SITE_KEY = ""
 RESEND_FROM_EMAIL = "Daniel Rigoli Vocal Coach <cursos@danielrigoli.com>"
+ADMIN_EMAIL = "daniel@danielrigoli.com"
+CF_ACCESS_ENABLED = "false"
 MP_SANDBOX = "true"
 
 # Base de datos Cloudflare D1

@@ -13,6 +13,10 @@
   const priceEl = document.getElementById('course-price');
   const buyBtn = document.getElementById('buy-course-btn');
   const buyFeedback = document.getElementById('buy-feedback');
+  const termsWrap = document.getElementById('terms-check-wrap');
+  const termsCheckbox = document.getElementById('terms-accept-checkbox');
+  const verifyBanner = document.getElementById('verify-email-banner');
+  const resendVerifyBtn = document.getElementById('resend-verify-btn');
   const waitlistBox = document.getElementById('course-waitlist-box');
   const waitlistForm = document.getElementById('course-waitlist-form');
   const waitlistFeedback = document.getElementById('course-waitlist-feedback');
@@ -40,6 +44,12 @@
           buyBtn.hidden = false;
           if (currentSession.enrolled) {
             buyBtn.textContent = 'Ya tenés acceso · Ir a Mi curso';
+            if (termsWrap) termsWrap.hidden = true;
+          } else {
+            if (termsWrap) termsWrap.hidden = false;
+            if (currentSession.authenticated && !currentSession.user?.emailVerified && verifyBanner) {
+              verifyBanner.hidden = false;
+            }
           }
         }
         if (waitlistBox) waitlistBox.hidden = true;
@@ -49,6 +59,7 @@
           badgeEl.classList.remove('is-available');
         }
         if (buyBtn) buyBtn.hidden = true;
+        if (termsWrap) termsWrap.hidden = true;
         if (waitlistBox) waitlistBox.hidden = false;
       }
 
@@ -94,13 +105,33 @@
       window.location.href = '/mi-curso.html';
       return;
     }
+    if (!currentSession.user?.emailVerified) {
+      window.DR.showFeedback(
+        buyFeedback,
+        'Primero verificá tu correo electrónico con el enlace que te enviamos por mail.',
+        false
+      );
+      if (verifyBanner) verifyBanner.hidden = false;
+      return;
+    }
+    if (termsCheckbox && !termsCheckbox.checked) {
+      window.DR.showFeedback(
+        buyFeedback,
+        'Marcá la casilla para aceptar los Términos y condiciones y la Política de privacidad.',
+        false
+      );
+      return;
+    }
 
     buyBtn.disabled = true;
     const prevText = buyBtn.textContent;
     buyBtn.textContent = 'Preparando Mercado Pago...';
 
     try {
-      const res = await window.DR.apiRequest('/api/checkout/create', { method: 'POST' });
+      const res = await window.DR.apiRequest('/api/checkout/create', {
+        method: 'POST',
+        body: { termsAccepted: true },
+      });
       if (res.checkoutUrl) {
         window.location.href = res.checkoutUrl;
       }
@@ -112,6 +143,18 @@
       window.DR.showFeedback(buyFeedback, err.message, false);
       buyBtn.disabled = false;
       buyBtn.textContent = prevText;
+    }
+  });
+
+  resendVerifyBtn?.addEventListener('click', async () => {
+    resendVerifyBtn.disabled = true;
+    try {
+      const res = await window.DR.apiRequest('/api/auth/resend-verification', { method: 'POST' });
+      window.DR.showFeedback(buyFeedback, res.message, true);
+    } catch (err) {
+      window.DR.showFeedback(buyFeedback, err.message, false);
+    } finally {
+      resendVerifyBtn.disabled = false;
     }
   });
 

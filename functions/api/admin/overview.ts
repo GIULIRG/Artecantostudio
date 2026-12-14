@@ -52,6 +52,14 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     'SELECT id, email, fecha FROM waitlist ORDER BY fecha DESC LIMIT 200'
   ).all();
 
+  const refundsRes = await env.DB.prepare(
+    'SELECT id, codigo, nombre, email, operacion, motivo, estado, resuelto_por, resuelto_en, fecha FROM refunds ORDER BY fecha DESC LIMIT 100'
+  ).all();
+
+  const auditRes = await env.DB.prepare(
+    'SELECT id, actor_email, action, ip, details, fecha FROM audit_logs ORDER BY fecha DESC LIMIT 100'
+  ).all();
+
   return json({
     user: auth.user,
     course: course
@@ -65,5 +73,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     students: studentsRes.results ?? [],
     purchases: purchasesRes.results ?? [],
     waitlist: waitlistRes.results ?? [],
+    refunds: refundsRes.results ?? [],
+    auditLogs: auditRes.results ?? [],
   });
 };

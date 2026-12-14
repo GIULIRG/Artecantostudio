@@ -1,3 +1,4 @@
+import { logAudit } from '../../lib/audit.ts';
 import { sendWelcomeCourseEmail } from '../../lib/email.ts';
 import { getSiteUrl, json } from '../../lib/http.ts';
 import { fetchMercadoPagoPayment, verifyMercadoPagoSignature } from '../../lib/mercadopago.ts';
@@ -127,6 +128,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       await sendWelcomeCourseEmail(env, user.email, user.nombre, siteUrl);
     }
 
+    await logAudit(env, request, {
+      userId: purchase.user_id,
+      actorEmail: user?.email || '',
+      action: 'purchase.approved',
+      details: `purchase=${purchase.id} mp_payment_id=${paymentIdStr} monto=${paidAmount}`,
+    });
+
     return json({ ok: true, status: 'approved' });
   }
 
@@ -137,6 +145,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     )
       .bind(paymentIdStr, mappedStatus, now, purchase.id)
       .run();
+    await logAudit(env, request, {
+      userId: purchase.user_id,
+      action: `purchase.${mappedStatus}`,
+      details: `purchase=${purchase.id} mp_payment_id=${paymentIdStr}`,
+    });
     return json({ ok: true, status: mappedStatus });
   }
 

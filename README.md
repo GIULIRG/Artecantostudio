@@ -110,6 +110,38 @@ El comando te imprime el comando exacto de `wrangler d1 execute` ya listo para c
 
 ---
 
+## Seguridad extra y operación recomendada (Argentina)
+
+### 1) Proteger `/admin.html` con Cloudflare Access (doble barrera)
+Además del rol `admin` en la base de datos, podés poner una barrera previa con código al mail de Daniel:
+1. En Cloudflare → **Zero Trust → Access → Applications → Add an application → Self-hosted**.
+2. Protegé las rutas `TU-DOMINIO/admin.html` y `TU-DOMINIO/api/admin/*`.
+3. En **Policies**, creá una regla **Allow** solo para el correo de Daniel (método **One-time PIN** por mail).
+4. En `wrangler.toml`, poné `ADMIN_EMAIL = "el-mail-de-daniel@dominio.com"` y cambiá `CF_ACCESS_ENABLED = "true"`.
+
+### 2) Activar verificación en dos pasos (2FA) en todas las cuentas
+Antes de publicar en producción, activá **2FA (autenticación en dos factores con app autenticadora)** en:
+- **Cloudflare**
+- **Mercado Pago**
+- **GitHub**
+- **Resend**
+
+### 3) Respaldo semanal de la base de datos D1
+- **Automático (Time Travel de D1):** Cloudflare D1 guarda automáticamente puntos de restauración de los últimos 30 días. Si alguna vez necesitás volver atrás:
+  ```bash
+  npx wrangler d1 time-travel info daniel-rigoli-db
+  ```
+- **Exportación manual semanal:** una vez por semana corré este comando y guardá el archivo `.sql` en una carpeta segura (por ejemplo Google Drive privado):
+  ```bash
+  npx wrangler d1 export daniel-rigoli-db --remote --output=backup-daniel-rigoli.sql
+  ```
+
+### 4) Revisión legal antes de lanzar
+- Completá los campos marcados con `[REEMPLAZAR]` en `public/privacidad.html`, `public/terminos.html` y `public/.well-known/security.txt` (CUIT, domicilio, mail de contacto y duración del acceso al curso).
+- Revisá `public/terminos.html` y `public/privacidad.html` con un abogado antes de habilitar las ventas.
+
+---
+
 ## Pruebas automatizadas incluidas
 
 Podés correr la verificación de TypeScript y toda la suite de pruebas (compra aprobada, rechazada, pendiente, webhook duplicado/idempotencia, alumno sin inscripción intentando ver video o bajar PDF, token de video vencido, protección CSRF y rate limit de login) con:

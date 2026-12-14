@@ -114,7 +114,7 @@ export async function getSession(env: Env, request: Request): Promise<SessionCon
   const now = new Date();
 
   const row = await env.DB.prepare(
-    `SELECT s.id AS session_id, s.expira, u.id, u.email, u.nombre, u.rol
+    `SELECT s.id AS session_id, s.expira, u.id, u.email, u.nombre, u.rol, u.email_verified, u.deleted_at
      FROM sessions s
      INNER JOIN users u ON u.id = s.user_id
      WHERE s.id = ?`
@@ -127,9 +127,11 @@ export async function getSession(env: Env, request: Request): Promise<SessionCon
       email: string;
       nombre: string;
       rol: UserRow['rol'];
+      email_verified: number;
+      deleted_at: string | null;
     }>();
 
-  if (!row) return null;
+  if (!row || row.deleted_at) return null;
 
   const expiresMs = Date.parse(row.expira);
   if (Number.isNaN(expiresMs) || expiresMs <= now.getTime()) {
@@ -154,6 +156,7 @@ export async function getSession(env: Env, request: Request): Promise<SessionCon
       email: row.email,
       nombre: row.nombre,
       rol: row.rol,
+      emailVerified: row.email_verified === 1 || row.rol === 'admin',
     },
     sessionHash,
     csrfToken,

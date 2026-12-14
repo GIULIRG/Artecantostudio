@@ -26,6 +26,10 @@
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
 
+/verificar-email.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
 /pago-exitoso.html
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
