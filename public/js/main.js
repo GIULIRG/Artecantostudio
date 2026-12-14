@@ -106,7 +106,9 @@
     }
   }
 
-  hydrateCourseSection();
+  if (badgeEl) {
+    hydrateCourseSection();
+  }
 
   if (waitlistForm) {
     waitlistForm.addEventListener('submit', async (event) => {

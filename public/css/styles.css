@@ -2066,11 +2066,13 @@ select:focus-visible {
     transition: transform var(--transition);
   }
 
-  .nav-desktop a:hover {
+  .nav-desktop a:hover,
+  .nav-desktop a.is-active {
     color: var(--rosa);
   }
 
-  .nav-desktop a:hover::after {
+  .nav-desktop a:hover::after,
+  .nav-desktop a.is-active::after {
     transform: scaleX(1);
   }
 
