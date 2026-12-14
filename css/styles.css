@@ -288,55 +288,27 @@ button:focus-visible {
   gap: 1rem;
 }
 
-/* Logo oficial en texto: "DANIEL RIGOLI" | "VOCAL / COACH" */
+/* Logo oficial (img/logo-blanco.png) */
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  line-height: 1;
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  letter-spacing: 0.04em;
-  color: var(--blanco);
-  transition: color var(--transition);
-}
-
-.brand-logo:hover .brand-name {
-  color: var(--rosa);
-}
-
-.brand-divider {
-  width: 1.5px;
-  height: 1.65rem;
-  background: linear-gradient(180deg, var(--rosa), var(--magenta));
-  border-radius: 2px;
   flex-shrink: 0;
 }
 
-.brand-role {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  line-height: 0.95;
-  color: var(--rosa);
+.brand-logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  transition: opacity var(--transition), transform var(--transition);
 }
 
-.brand-logo-lg .brand-name {
-  font-size: 2.15rem;
+.brand-logo:hover .brand-logo-img {
+  opacity: 0.9;
+  transform: scale(1.02);
 }
 
-.brand-logo-lg .brand-divider {
-  height: 2rem;
-}
-
-.brand-logo-lg .brand-role {
-  font-size: 1rem;
+.brand-logo-img-lg {
+  height: 60px;
 }
 
 /* Nav desktop (oculto en mobile) */
@@ -919,7 +891,215 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   6. ALUMNOS EN ESCENA (MOSAICO)
+   6. CURSO ONLINE (TARJETA DESTACADA CON BORDE MAGENTA Y LUZ SUAVE)
+   ========================================================================== */
+.section-course {
+  background: linear-gradient(180deg, var(--noche) 0%, #24072E 50%, #24082C 100%);
+  padding-block: 4.5rem;
+}
+
+.course-card {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 1.5rem;
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(79, 15, 54, 0.72) 0%, rgba(36, 8, 44, 0.94) 55%, rgba(25, 7, 42, 0.98) 100%);
+  border: 2px solid var(--magenta);
+  box-shadow:
+    0 24px 60px rgba(10, 2, 18, 0.6),
+    0 0 42px rgba(176, 36, 111, 0.28),
+    inset 0 1px 0 rgba(236, 92, 160, 0.35);
+}
+
+.course-glow {
+  position: absolute;
+  top: -120px;
+  right: -90px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 92, 160, 0.28) 0%, rgba(176, 36, 111, 0.08) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.course-top,
+.course-includes,
+.course-compare,
+.course-cta-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.course-top {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: 2.25rem;
+}
+
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 1.15rem;
+  border-radius: var(--radius-full);
+  background: rgba(176, 36, 111, 0.25);
+  border: 1px solid var(--rosa);
+  color: var(--rosa);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 0 20px rgba(236, 92, 160, 0.22);
+}
+
+.course-badge.is-available {
+  background: linear-gradient(135deg, var(--magenta), var(--rosa));
+  border-color: var(--blanco);
+  color: var(--blanco);
+}
+
+.course-title {
+  font-size: clamp(2.5rem, 7vw, 4.1rem);
+  margin-bottom: 1rem;
+}
+
+.course-lead {
+  color: var(--blanco);
+  opacity: 0.92;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* Lista de lo que incluye */
+.course-includes {
+  max-width: 820px;
+  margin-inline: auto;
+  margin-bottom: 2.25rem;
+}
+
+.course-sublabel {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--rosa);
+  margin-bottom: 1.1rem;
+}
+
+.course-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+}
+
+.course-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(25, 7, 42, 0.58);
+  border: 1px solid rgba(236, 92, 160, 0.2);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--blanco);
+}
+
+.course-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(176, 36, 111, 0.28);
+  color: var(--rosa);
+  flex-shrink: 0;
+}
+
+/* Comparativa 2 columnas: Clases en vivo vs Curso online */
+.course-compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  max-width: 860px;
+  margin-inline: auto;
+  margin-bottom: 2.4rem;
+}
+
+.compare-col {
+  padding: 1.45rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: rgba(25, 7, 42, 0.68);
+  border: 1px solid rgba(176, 36, 111, 0.28);
+}
+
+.compare-col-accent {
+  background: rgba(79, 15, 54, 0.58);
+  border-color: rgba(236, 92, 160, 0.45);
+}
+
+.compare-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.compare-header h3 {
+  font-size: 1.55rem;
+  letter-spacing: 0.05em;
+}
+
+.compare-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--magenta);
+  flex-shrink: 0;
+}
+
+.compare-dot-rosa {
+  background: var(--rosa);
+  box-shadow: 0 0 10px var(--rosa);
+}
+
+.compare-col p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* CTA y nota de seguridad */
+.course-cta-wrap {
+  text-align: center;
+}
+
+.course-security-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  opacity: 0.9;
+}
+
+.course-security-note svg {
+  color: var(--rosa);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   7. ALUMNOS EN ESCENA (MOSAICO)
    ========================================================================== */
 .mosaic-grid {
   display: grid;
@@ -1559,6 +1739,19 @@ button:focus-visible {
 
   .classes-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .course-card {
+    padding: 3.5rem 3rem;
+  }
+
+  .course-features,
+  .course-compare {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brand-logo-img {
+    height: 48px;
   }
 
   .shows-grid,

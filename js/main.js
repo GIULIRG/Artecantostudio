@@ -2,6 +2,17 @@
    DANIEL RIGOLI · VOCAL COACH — Interacciones Vanilla JS
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   CONFIGURACIÓN DEL CURSO ONLINE (HOTMART)
+   - Dejalo vacío ('') mientras esté en "PRÓXIMAMENTE" (el botón lleva a WhatsApp).
+   - Pegá acá el link de pago de Hotmart cuando salga: automáticamente cambia
+     la etiqueta a "YA DISPONIBLE" y el botón a "Comprar curso".
+   -------------------------------------------------------------------------- */
+const CURSO_URL = '';
+
+const CURSO_WHATSAPP_URL =
+  'https://wa.me/5493413683393?text=Hola%20Daniel!%20Quiero%20que%20me%20avises%20cuando%20salga%20el%20curso%20online';
+
 (() => {
   'use strict';
 
@@ -9,6 +20,31 @@
 
   // Activa animaciones progresivas solo cuando JS carga correctamente
   document.documentElement.classList.add('js-ready');
+
+  /* ------------------------------------------------------------------------
+     0. BOTÓN Y ETIQUETA DEL CURSO ONLINE (PRÓXIMAMENTE / HOTMART)
+  ------------------------------------------------------------------------ */
+  const cursoBadge = document.getElementById('curso-badge');
+  const cursoCta = document.getElementById('curso-cta');
+
+  if (cursoBadge && cursoCta) {
+    const hotmartLink = CURSO_URL.trim();
+    if (hotmartLink) {
+      cursoBadge.textContent = 'YA DISPONIBLE';
+      cursoBadge.classList.add('is-available');
+      cursoCta.textContent = 'Comprar curso';
+      cursoCta.href = hotmartLink;
+      cursoCta.target = '_blank';
+      cursoCta.rel = 'noopener noreferrer';
+    } else {
+      cursoBadge.textContent = 'PRÓXIMAMENTE';
+      cursoBadge.classList.remove('is-available');
+      cursoCta.textContent = 'Quiero que me avisen';
+      cursoCta.href = CURSO_WHATSAPP_URL;
+      cursoCta.target = '_blank';
+      cursoCta.rel = 'noopener noreferrer';
+    }
+  }
 
   /* ------------------------------------------------------------------------
      1. HEADER FIJO AL HACER SCROLL
