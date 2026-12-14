@@ -11,6 +11,7 @@
   const titleEl = document.getElementById('course-title');
   const descEl = document.getElementById('course-desc');
   const priceEl = document.getElementById('course-price');
+  const priceHintEl = document.getElementById('course-price-hint');
   const buyBtn = document.getElementById('buy-course-btn');
   const buyFeedback = document.getElementById('buy-feedback');
   const termsWrap = document.getElementById('terms-check-wrap');
@@ -33,9 +34,10 @@
 
       if (titleEl) titleEl.textContent = course.titulo;
       if (descEl) descEl.textContent = course.descripcion;
-      if (priceEl) priceEl.textContent = window.DR.formatPrice(course.precio, course.moneda);
 
       if (course.publicado) {
+        if (priceEl) priceEl.textContent = window.DR.formatPrice(course.precio, course.moneda);
+        if (priceHintEl) priceHintEl.textContent = 'Pago único en pesos argentinos vía Mercado Pago';
         if (badgeEl) {
           badgeEl.textContent = 'INSCRIPCIÓN ABIERTA';
           badgeEl.classList.add('is-available');
@@ -54,6 +56,8 @@
         }
         if (waitlistBox) waitlistBox.hidden = true;
       } else {
+        if (priceEl) priceEl.textContent = 'PRÓXIMAMENTE';
+        if (priceHintEl) priceHintEl.textContent = 'Estamos preparando el lanzamiento del curso grabado';
         if (badgeEl) {
           badgeEl.textContent = 'PRÓXIMAMENTE';
           badgeEl.classList.remove('is-available');
@@ -63,36 +67,33 @@
         if (waitlistBox) waitlistBox.hidden = false;
       }
 
-      if (syllabusEl) {
-        if (!modules.length) {
-          syllabusEl.innerHTML = '<p class="body-text">El temario se publicará muy pronto.</p>';
-        } else {
-          syllabusEl.innerHTML = modules
-            .map((mod) => {
-              const lessonsHtml = mod.lessons
-                .map(
-                  (les, i) => `
-                  <li>
-                    <span>${i + 1}. ${window.DR.escapeHtml(les.titulo)}</span>
-                    ${les.tienePdf ? '<span class="badge-mini">PDF incluido</span>' : ''}
-                  </li>`
-                )
-                .join('');
-              return `
-                <article class="syllabus-module">
-                  <h3>${window.DR.escapeHtml(mod.titulo)}</h3>
-                  ${mod.descripcion ? `<p class="syllabus-module-desc">${window.DR.escapeHtml(mod.descripcion)}</p>` : ''}
-                  <ul class="syllabus-lessons">${lessonsHtml}</ul>
-                </article>
-              `;
-            })
-            .join('');
-        }
+      if (syllabusEl && modules.length) {
+        syllabusEl.innerHTML = modules
+          .map((mod) => {
+            const lessonsHtml = mod.lessons
+              .map(
+                (les, i) => `
+                <li>
+                  <span>${i + 1}. ${window.DR.escapeHtml(les.titulo)}</span>
+                  ${les.tienePdf ? '<span class="badge-mini">PDF incluido</span>' : ''}
+                </li>`
+              )
+              .join('');
+            return `
+              <article class="syllabus-module">
+                <h3>${window.DR.escapeHtml(mod.titulo)}</h3>
+                ${mod.descripcion ? `<p class="syllabus-module-desc">${window.DR.escapeHtml(mod.descripcion)}</p>` : ''}
+                <ul class="syllabus-lessons">${lessonsHtml}</ul>
+              </article>
+            `;
+          })
+          .join('');
       }
-    } catch (err) {
-      if (syllabusEl) {
-        syllabusEl.innerHTML = `<p class="body-text">${window.DR.escapeHtml(err.message)}</p>`;
-      }
+    } catch {
+      // Si todavía no se conectó D1, mantenemos el estado limpio de "PRÓXIMAMENTE" y el temario base del HTML
+      if (badgeEl) badgeEl.textContent = 'PRÓXIMAMENTE';
+      if (priceEl) priceEl.textContent = 'PRÓXIMAMENTE';
+      if (waitlistBox) waitlistBox.hidden = false;
     }
   }
 
