@@ -1,43 +1,32 @@
-# Astro Starter Kit: Minimal
+# Daniel Rigoli · Vocal Coach
 
-```sh
-npm create astro@latest -- --template minimal
+Sitio web estático (HTML, CSS y JS puros, sin frameworks pesados) pensado primero para celular, listo para subir a GitHub y publicar en Cloudflare Pages.
+
+## Estructura de carpetas
+
+```
+.
+├── index.html          # Página completa (12 secciones + SEO + Open Graph + JSON-LD)
+├── css/
+│   └── styles.css      # Estilos mobile-first, paleta oficial y animaciones
+├── js/
+│   └── main.js         # Carrusel Hero, menú móvil, tarjetas flip, acordeón FAQ y lightbox
+└── img/                # Logos oficiales y fotos listas para reemplazar
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Imágenes en `/img`
 
-## 🚀 Project Structure
+Podés reemplazar cualquier foto simplemente sobrescribiendo el archivo con el mismo nombre:
 
-Inside of your Astro project, you'll see the following folders and files:
+- `hero.jpg`, `hero-2.jpg`, `hero-3.jpg` — Carrusel principal del Hero
+- `daniel.jpg` — Foto de Daniel Rigoli en **Sobre mí**
+- `clase-1.jpg` a `clase-6.jpg` — Galería mosaico **Nuestros alumnos en escena** (Pellegrini Concert)
+- `show-pellegrini.jpg`, `show-desconcierto.jpg`, `show-broadway.jpg` — Tarjetas de **Shows y producciones**
+- `testimonio-1.jpg`, `testimonio-2.jpg`, `testimonio-3.jpg` — Fotos de los alumnos en **Testimonios** (buscá `[REEMPLAZAR]` en `index.html`)
+- `grupo.jpg` — Fondo del llamado final (**¿Listo para subirte al escenario?**)
+- `logo-blanco.png`, `logo-oscuro.png`, `favicon.png`, `og-banner.png` — Identidad visual oficial
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Publicación en Cloudflare Pages
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Opción 1 (GitHub -> Cloudflare Pages):** subí el repositorio y dejá el comando de build vacío con directorio raíz `/` (o usá `npm run build` con directorio de salida `dist`).
+- **Opción 2 (Wrangler CLI):** iniciá sesión con `npx wrangler login` y ejecutá `npm run deploy`.

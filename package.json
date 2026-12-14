@@ -1,21 +1,10 @@
 {
-  "name": "artecantostudio",
-  "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "name": "daniel-rigoli-vocal-coach",
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "deploy": "npm run build && npx wrangler pages deploy dist"
-  },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.4",
-    "tailwindcss": "^4.3.3"
+    "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('index.html','dist/index.html');['css','js','img'].forEach(d=>fs.cpSync(d,'dist/'+d,{recursive:true}));console.log('Sitio estático listo en dist/');\"",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name artecantostudio"
   },
   "devDependencies": {
     "wrangler": "^4.125.0"
