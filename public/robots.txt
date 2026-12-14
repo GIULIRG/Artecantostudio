@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /mi-curso
+Disallow: /mi-curso.html
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /api/
+Disallow: /nueva-clave.html
+Disallow: /pago-exitoso.html
+Disallow: /pago-pendiente.html
+Disallow: /pago-error.html
+
+Sitemap: https://danielrigoli.com/sitemap.xml

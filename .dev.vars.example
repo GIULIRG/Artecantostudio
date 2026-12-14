@@ -1,0 +1,10 @@
+# Copiá este archivo como .dev.vars para desarrollo local (NUNCA subas .dev.vars a GitHub).
+# En producción, cargá cada una de estas claves en Cloudflare Pages > Settings > Variables and Secrets (como Secret).
+
+MP_ACCESS_TOKEN=
+MP_WEBHOOK_SECRET=
+STREAM_SIGNING_KEY_ID=
+STREAM_SIGNING_KEY_JWK=
+RESEND_API_KEY=
+TURNSTILE_SECRET=
+SESSION_SECRET=

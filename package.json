@@ -1,12 +1,21 @@
 {
   "name": "daniel-rigoli-vocal-coach",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('index.html','dist/index.html');['css','js','img'].forEach(d=>fs.cpSync(d,'dist/'+d,{recursive:true}));console.log('Sitio estático listo en dist/');\"",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name artecantostudio"
+    "dev": "npx wrangler pages dev public --d1=DB --r2=BUCKET",
+    "typecheck": "npx tsc --noEmit",
+    "test": "node --test tests/platform.test.ts",
+    "db:migrate:local": "npx wrangler d1 migrations apply daniel-rigoli-db --local",
+    "db:migrate:remote": "npx wrangler d1 migrations apply daniel-rigoli-db --remote",
+    "admin:hash": "node scripts/create-admin-sql.mjs",
+    "deploy": "npx wrangler pages deploy public --project-name artecantostudio"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260820.1",
+    "sharp": "^0.34.2",
+    "typescript": "^5.8.3",
     "wrangler": "^4.125.0"
   }
 }

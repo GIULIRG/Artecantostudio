@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel Admin | Daniel Rigoli · Vocal Coach</title>
+  <link rel="icon" type="image/png" href="/img/logo-circular.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/platform.css" />
+</head>
+<body class="page-shell">
+  <header id="header" class="site-header is-solid">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo"><img src="/img/logo-blanco.png" alt="Daniel Rigoli · Vocal Coach" class="brand-logo-img" width="160" height="83" /></a>
+      <div style="display:flex; align-items:center; gap:0.65rem;">
+        <a href="/mi-curso.html" class="btn btn-outline btn-sm">Ver como alumno</a>
+        <button id="admin-logout-btn" type="button" class="btn btn-ghost btn-sm">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="admin-loading" class="auth-section">
+      <div class="container">
+        <div class="auth-card status-center">
+          <h1 class="auth-title">CARGANDO PANEL...</h1>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-denied" class="auth-section" hidden>
+      <div class="container">
+        <div class="auth-card status-center">
+          <h1 class="auth-title">ACCESO RESTRINGIDO</h1>
+          <p class="auth-sub">Esta sección es exclusiva para Daniel Rigoli (rol administrador).</p>
+          <a href="/" class="btn btn-primary btn-block">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-shell" class="admin-section" hidden>
+      <div class="container">
+        <p class="eyebrow">ADMINISTRACIÓN DE LA PLATAFORMA</p>
+        <h1 class="section-title" style="margin-bottom:1.25rem;">PANEL DE <span class="text-highlight">DANIEL RIGOLI</span></h1>
+
+        <div id="admin-feedback" class="form-feedback" style="margin-bottom:1.25rem;" hidden></div>
+
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab is-active" data-tab="tab-curso">Curso y precio</button>
+          <button type="button" class="admin-tab" data-tab="tab-modulos">Módulos y clases</button>
+          <button type="button" class="admin-tab" data-tab="tab-alumnos">Alumnos y accesos</button>
+          <button type="button" class="admin-tab" data-tab="tab-compras">Compras</button>
+          <button type="button" class="admin-tab" data-tab="tab-waitlist">Lista de espera</button>
+        </div>
+
+        <!-- TAB 1: Curso y precio -->
+        <div id="tab-curso" class="admin-panel">
+          <h2 class="card-title">CONFIGURACIÓN DEL CURSO</h2>
+          <form id="admin-course-form" class="form-stack" style="max-width:640px;">
+            <div class="field">
+              <label for="c-titulo">Título del curso</label>
+              <input id="c-titulo" name="titulo" type="text" required />
+            </div>
+            <div class="field">
+              <label for="c-desc">Descripción</label>
+              <textarea id="c-desc" name="descripcion" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="c-precio">Precio en pesos argentinos (ARS)</label>
+              <input id="c-precio" name="precio" type="number" min="0" step="1" required />
+              <span class="field-hint">Este es el precio exacto que se cobra en Mercado Pago.</span>
+            </div>
+            <div class="field" style="flex-direction:row; align-items:center; gap:0.75rem;">
+              <input id="c-pub" name="publicado" type="checkbox" style="width:20px; height:20px;" />
+              <label for="c-pub" style="margin:0;">Curso publicado (si está destildado, la web muestra "PRÓXIMAMENTE" y lista de espera)</label>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary">Guardar cambios del curso</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 2: Módulos y clases -->
+        <div id="tab-modulos" class="admin-panel" hidden>
+          <div class="admin-grid-2">
+            <div>
+              <h2 class="card-title">MÓDULOS</h2>
+              <form id="admin-module-form" class="form-stack" style="margin-bottom:1.5rem;">
+                <input type="hidden" name="id" />
+                <div class="field">
+                  <label for="m-orden">Orden</label>
+                  <input id="m-orden" name="orden" type="number" min="1" value="1" required />
+                </div>
+                <div class="field">
+                  <label for="m-titulo">Título del módulo</label>
+                  <input id="m-titulo" name="titulo" type="text" required placeholder="Ej: Módulo 1 · Respiración" />
+                </div>
+                <div class="field">
+                  <label for="m-desc">Descripción</label>
+                  <textarea id="m-desc" name="descripcion" rows="2"></textarea>
+                </div>
+                <div class="admin-item-actions">
+                  <button type="submit" class="btn btn-primary btn-sm">Guardar módulo</button>
+                  <button id="reset-module-btn" type="button" class="btn btn-ghost btn-sm">Limpiar</button>
+                </div>
+              </form>
+              <div id="admin-modules-list"></div>
+            </div>
+
+            <div>
+              <h2 class="card-title">CLASES (STREAM + PDF R2)</h2>
+              <form id="admin-lesson-form" class="form-stack" style="margin-bottom:1.5rem;">
+                <input type="hidden" name="id" />
+                <div class="field">
+                  <label for="lesson-module-select">Módulo</label>
+                  <select id="lesson-module-select" name="module_id" required></select>
+                </div>
+                <div class="field">
+                  <label for="l-orden">Orden</label>
+                  <input id="l-orden" name="orden" type="number" min="1" value="1" required />
+                </div>
+                <div class="field">
+                  <label for="l-titulo">Título de la clase</label>
+                  <input id="l-titulo" name="titulo" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="l-desc">Descripción</label>
+                  <textarea id="l-desc" name="descripcion" rows="2"></textarea>
+                </div>
+                <div class="field">
+                  <label for="l-stream">ID del video en Cloudflare Stream</label>
+                  <input id="l-stream" name="stream_video_id" type="text" placeholder="Ej: 5d5bc37ffcf54c9b82e996823bffbb81" />
+                  <span class="field-hint">Copialo desde Cloudflare Stream (con "Require Signed URLs" activado).</span>
+                </div>
+                <div class="field">
+                  <label for="lesson-pdf-file">Subir PDF descargable a R2 privado</label>
+                  <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <input id="lesson-pdf-file" type="file" accept="application/pdf" style="flex:1;" />
+                    <button id="upload-pdf-btn" type="button" class="btn btn-outline btn-sm">Subir PDF</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="l-pdf-key">Clave PDF en R2 (se completa sola al subir)</label>
+                  <input id="l-pdf-key" name="pdf_key" type="text" placeholder="materiales/guia.pdf" />
+                </div>
+                <div class="field">
+                  <label for="l-pdf-nombre">Nombre visible del PDF</label>
+                  <input id="l-pdf-nombre" name="pdf_nombre" type="text" placeholder="Guía de respiración.pdf" />
+                </div>
+                <div class="admin-item-actions">
+                  <button type="submit" class="btn btn-primary btn-sm">Guardar clase</button>
+                  <button id="reset-lesson-btn" type="button" class="btn btn-ghost btn-sm">Limpiar</button>
+                </div>
+              </form>
+              <div id="admin-lessons-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Alumnos -->
+        <div id="tab-alumnos" class="admin-panel" hidden>
+          <h2 class="card-title">ALUMNOS REGISTRADOS Y ACCESOS</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Alumno</th>
+                  <th>Rol</th>
+                  <th>Estado curso</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="admin-students-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: Compras -->
+        <div id="tab-compras" class="admin-panel" hidden>
+          <h2 class="card-title">HISTORIAL DE COMPRAS (MERCADO PAGO)</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Alumno</th>
+                  <th>Monto</th>
+                  <th>Estado</th>
+                  <th>ID Pago MP</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="admin-purchases-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 5: Lista de espera -->
+        <div id="tab-waitlist" class="admin-panel" hidden>
+          <h2 class="card-title">LISTA DE ESPERA DEL CURSO</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Correo electrónico</th>
+                  <th>Fecha de registro</th>
+                </tr>
+              </thead>
+              <tbody id="admin-waitlist-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

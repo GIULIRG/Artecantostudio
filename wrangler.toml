@@ -1,0 +1,26 @@
+name = "daniel-rigoli-vocal-coach"
+compatibility_date = "2025-11-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "public"
+
+# Variables públicas (NO poner secretos acá; los secretos van en Cloudflare Pages > Settings > Variables and Secrets o en .dev.vars)
+[vars]
+SITE_URL = "https://danielrigoli.com"
+STREAM_CUSTOMER_SUBDOMAIN = "customer-REEMPLAZAR.cloudflarestream.com"
+TURNSTILE_SITE_KEY = ""
+RESEND_FROM_EMAIL = "Daniel Rigoli Vocal Coach <cursos@danielrigoli.com>"
+MP_SANDBOX = "true"
+
+# Base de datos Cloudflare D1
+# Reemplazá database_id por el ID que devuelve: npx wrangler d1 create daniel-rigoli-db
+[[d1_databases]]
+binding = "DB"
+database_name = "daniel-rigoli-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Bucket privado Cloudflare R2 para PDFs y materiales descargables del curso
+# Crealo con: npx wrangler r2 bucket create daniel-rigoli-materiales
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "daniel-rigoli-materiales"
