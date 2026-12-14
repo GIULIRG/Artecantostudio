@@ -26,12 +26,13 @@ Sitio web profesional y plataforma propia de curso online alojados íntegramente
 > **Antes de empezar:** necesitás tener instalado [Node.js](https://nodejs.org/) (versión 20 o superior), una cuenta en **GitHub** y una cuenta gratuita/paga en **Cloudflare**. Luego ejecutá `npm install` y `npx wrangler login` en tu computadora.
 
 ### Paso 1 · Crear la base de datos D1 y correr las migraciones
-1. En tu terminal, dentro de la carpeta del proyecto, ejecutá:
+1. Copiá `wrangler.example.toml` como `wrangler.toml` (este archivo solo se usa cuando ya creaste tu D1 y tu R2; mientras no estén creados, podés desplegar la web directamente desde Cloudflare Pages sin `wrangler.toml`).
+2. En tu terminal, dentro de la carpeta del proyecto, ejecutá:
    ```bash
    npx wrangler d1 create daniel-rigoli-db
    ```
-2. Copiá el `database_id` que aparece en pantalla y pegalo en `wrangler.toml` (reemplazando `00000000-0000-0000-0000-000000000000`).
-3. Aplicá las tablas y los datos iniciales:
+3. Copiá el `database_id` que aparece en pantalla y pegalo en `wrangler.toml` (reemplazando `00000000-0000-0000-0000-000000000000`).
+4. Aplicá las tablas y los datos iniciales:
    ```bash
    npm run db:migrate:remote
    ```
