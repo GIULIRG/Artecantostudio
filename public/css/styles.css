@@ -800,7 +800,7 @@ select:focus-visible {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 24%;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
 }
