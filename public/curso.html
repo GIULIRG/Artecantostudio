@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Curso Online de Canto | Daniel Rigoli Vocal Coach</title>
-  <meta name="description" content="Aprendé canto a tu ritmo con el método de Daniel Rigoli. Módulos en video paso a paso, ejercicios de respiración, técnica vocal, afinación e interpretación y materiales PDF." />
+  <meta name="description" content="Próximamente: Curso Online de Canto con Daniel Rigoli Vocal Coach. Dejá tu mail para que te avisemos apenas salga." />
   <link rel="icon" type="image/png" href="/img/logo-circular.png" />
   <meta name="theme-color" content="#19072A" />
   <link rel="apple-touch-icon" href="/img/logo-circular.png" />
@@ -13,11 +13,11 @@
   <meta property="og:locale" content="es_AR" />
   <meta property="og:site_name" content="Daniel Rigoli Vocal Coach" />
   <meta property="og:title" content="Curso Online de Canto | Daniel Rigoli Vocal Coach" />
-  <meta property="og:description" content="Aprendé canto a tu ritmo con el método de Daniel Rigoli. Módulos en video paso a paso, ejercicios de respiración, técnica vocal, afinación e interpretación y materiales PDF." />
+  <meta property="og:description" content="Próximamente: Curso Online de Canto con Daniel Rigoli Vocal Coach. Dejá tu mail para que te avisemos apenas salga." />
   <meta property="og:image" content="/img/og-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Curso Online de Canto | Daniel Rigoli Vocal Coach" />
-  <meta name="twitter:description" content="Aprendé canto a tu ritmo con el método de Daniel Rigoli. Módulos en video paso a paso, ejercicios de respiración, técnica vocal, afinación e interpretación y materiales PDF." />
+  <meta name="twitter:description" content="Próximamente: Curso Online de Canto con Daniel Rigoli Vocal Coach. Dejá tu mail para que te avisemos apenas salga." />
   <meta name="twitter:image" content="/img/og-banner.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,150 +64,132 @@
   </header>
 
   <main>
-    <section class="sales-hero">
+    <!-- VISTA PRÓXIMAMENTE (visible por defecto hasta que Daniel publique el curso en /admin.html) -->
+    <section id="course-coming-soon" class="auth-section">
       <div class="container">
-        <div class="sales-grid">
-          <div>
-            <span id="course-badge" class="course-badge">PRÓXIMAMENTE</span>
-            <h1 id="course-title" class="section-title">CURSO ONLINE DE CANTO</h1>
-            <p id="course-desc" class="body-text">
-              Muy pronto vas a poder aprender a tu ritmo, desde tu casa, con el método de Daniel Rigoli. Clases grabadas paso a paso: respiración, técnica vocal, afinación e interpretación.
+        <div class="course-card" style="max-width:620px; margin-inline:auto; text-align:center;">
+          <div class="course-glow" aria-hidden="true"></div>
+          <div class="course-top" style="margin-bottom:1.75rem;">
+            <span class="course-badge">PRÓXIMAMENTE</span>
+            <h1 class="course-title" style="margin-bottom:0.75rem;">CURSO ONLINE <span class="text-highlight">DE CANTO</span></h1>
+            <p class="course-lead">
+              Estamos preparando el lanzamiento. Dejá tu mail o escribinos por WhatsApp y te avisamos apenas salga.
             </p>
+          </div>
 
-            <div class="classes-meta" style="text-align:left; margin-block: 1.5rem;">
-              <p>
-                <strong>¿Querés empezar hoy mismo?</strong> Ya están abiertas las <strong>clases online internacionales en vivo</strong> (para alumnos de Argentina y todo el mundo) y presenciales en Rosario.
-                <a href="https://wa.me/5493413683393?text=Hola%20Daniel!%20Quiero%20info%20sobre%20las%20clases%20online%20internacionales" target="_blank" rel="noopener noreferrer" class="text-highlight" style="text-decoration:underline; margin-left:0.35rem;">Reservá tu clase por WhatsApp →</a>
+          <div class="course-cta-wrap">
+            <form id="course-waitlist-form" class="form-stack">
+              <label for="waitlist-email-input" class="sr-only">Tu correo electrónico</label>
+              <input id="waitlist-email-input" type="email" required placeholder="Tu correo electrónico" class="waitlist-input" autocomplete="email" />
+              <button type="submit" class="btn btn-primary btn-block btn-lg">Quiero que me avisen</button>
+            </form>
+            <div id="course-waitlist-feedback" class="form-feedback" hidden></div>
+
+            <a
+              href="https://wa.me/5493413683393?text=Hola%20Daniel!%20Quiero%20que%20me%20avises%20cuando%20salga%20el%20curso%20online"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-block"
+              style="margin-top:0.85rem;"
+            >
+              Avisarme por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA PUBLICADA (se muestra automáticamente cuando el curso está publicado en D1) -->
+    <div id="course-published-view" hidden>
+      <section class="sales-hero">
+        <div class="container">
+          <div class="sales-grid">
+            <div>
+              <span id="course-badge" class="course-badge is-available">INSCRIPCIÓN ABIERTA</span>
+              <h1 id="course-title" class="section-title">CURSO ONLINE DE CANTO</h1>
+              <p id="course-desc" class="body-text">
+                Aprendé a tu ritmo, desde tu casa, con el método de Daniel Rigoli. Clases grabadas paso a paso: respiración, técnica vocal, afinación e interpretación.
               </p>
+
+              <h2 class="subsection-title" style="text-align:left; margin-top:2rem;">TEMARIO POR MÓDULOS</h2>
+              <div id="syllabus-list" class="syllabus-list"></div>
             </div>
 
-            <h2 class="subsection-title" style="text-align:left; margin-top:2rem;">TEMARIO PREVISTO POR MÓDULOS</h2>
-            <div id="syllabus-list" class="syllabus-list">
-              <article class="syllabus-module">
-                <h3>Módulo 1 · Cuerpo, postura y respiración</h3>
-                <p class="syllabus-module-desc">Bases del entrenamiento funcional de la voz: cómo gestionar el aire sin tensiones.</p>
-                <ul class="syllabus-lessons">
-                  <li><span>1. Bienvenida y cómo organizar tu práctica</span></li>
-                  <li><span>2. Respiración costo-diafragmática aplicada al canto</span></li>
-                </ul>
-              </article>
-              <article class="syllabus-module">
-                <h3>Módulo 2 · Técnica vocal moderna y resonancia</h3>
-                <p class="syllabus-module-desc">Liberación de la laringe, pasaje entre registros y proyección saludable.</p>
-                <ul class="syllabus-lessons">
-                  <li><span>1. Calentamiento vocal funcional (10 minutos)</span></li>
-                  <li><span>2. Registros vocales y puente sin quiebres</span></li>
-                </ul>
-              </article>
-              <article class="syllabus-module">
-                <h3>Módulo 3 · Afinación, oído y musicalidad</h3>
-                <p class="syllabus-module-desc">Ejercicios prácticos para entrenar la afinación, el ritmo y la precisión vocal.</p>
-                <ul class="syllabus-lessons">
-                  <li><span>1. Entrenamiento auditivo y afinación</span></li>
-                </ul>
-              </article>
-              <article class="syllabus-module">
-                <h3>Módulo 4 · Interpretación, repertorio y escenario</h3>
-                <p class="syllabus-module-desc">Cómo conectar con la canción, elegir tu repertorio y cantar con seguridad.</p>
-                <ul class="syllabus-lessons">
-                  <li><span>1. Interpretación y presencia escénica</span></li>
-                </ul>
-              </article>
-            </div>
+            <aside class="sales-price-card">
+              <p class="eyebrow">ACCESO PERSONAL AL ÁREA DE ALUMNOS</p>
+              <div id="course-price" class="sales-price-big"></div>
+              <p class="field-hint">Pago único en pesos argentinos vía Mercado Pago</p>
+
+              <ul class="course-features" style="margin-block: 1.4rem; grid-template-columns: 1fr;">
+                <li><span class="course-check">✓</span> Clases grabadas en HD disponibles 24/7</li>
+                <li><span class="course-check">✓</span> Ejercicios vocales para practicar todos los días</li>
+                <li><span class="course-check">✓</span> Guías y apuntes descargables en PDF</li>
+                <li><span class="course-check">✓</span> Seguimiento de tu progreso clase por clase</li>
+              </ul>
+
+              <div id="verify-email-banner" class="verify-banner" hidden>
+                <span><strong>Verificá tu correo antes de comprar.</strong> Te enviamos un enlace a tu mail al registrarte.</span>
+                <button id="resend-verify-btn" type="button" class="btn btn-outline btn-sm">Reenviar mail de verificación</button>
+              </div>
+
+              <label id="terms-check-wrap" class="terms-check-row">
+                <input id="terms-accept-checkbox" type="checkbox" />
+                <span>
+                  Leí y acepto los <a href="/terminos.html" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y la <a href="/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.
+                </span>
+              </label>
+
+              <button id="buy-course-btn" type="button" class="btn btn-primary btn-block btn-lg">
+                Comprar curso
+              </button>
+              <div id="buy-feedback" class="form-feedback" hidden></div>
+
+              <div class="sales-guarantee">
+                <strong>Pago 100% protegido con Mercado Pago.</strong> Tus datos bancarios o de tarjeta jamás pasan por nuestra web. Tenés garantía según nuestros <a href="/terminos.html" class="text-highlight">Términos y condiciones</a>.
+              </div>
+            </aside>
           </div>
-
-          <aside class="sales-price-card">
-            <p class="eyebrow">CURSO GRABADO · ÁREA DE ALUMNOS</p>
-            <div id="course-price" class="sales-price-big">PRÓXIMAMENTE</div>
-            <p id="course-price-hint" class="field-hint">Estamos preparando el lanzamiento del curso grabado</p>
-
-            <ul class="course-features" style="margin-block: 1.4rem; grid-template-columns: 1fr;">
-              <li><span class="course-check">✓</span> Clases grabadas en HD disponibles 24/7</li>
-              <li><span class="course-check">✓</span> Ejercicios vocales para practicar todos los días</li>
-              <li><span class="course-check">✓</span> Guías y apuntes descargables en PDF</li>
-              <li><span class="course-check">✓</span> Seguimiento de tu progreso clase por clase</li>
-            </ul>
-
-            <div id="verify-email-banner" class="verify-banner" hidden>
-              <span><strong>Verificá tu correo antes de comprar.</strong> Te enviamos un enlace a tu mail al registrarte.</span>
-              <button id="resend-verify-btn" type="button" class="btn btn-outline btn-sm">Reenviar mail de verificación</button>
-            </div>
-
-            <label id="terms-check-wrap" class="terms-check-row" hidden>
-              <input id="terms-accept-checkbox" type="checkbox" />
-              <span>
-                Leí y acepto los <a href="/terminos.html" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y la <a href="/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.
-              </span>
-            </label>
-
-            <button id="buy-course-btn" type="button" class="btn btn-primary btn-block btn-lg" hidden>
-              Comprar curso
-            </button>
-            <div id="buy-feedback" class="form-feedback" hidden></div>
-
-            <div id="course-waitlist-box">
-              <p class="body-text" style="margin-bottom:0.75rem;">Dejá tu mail o escribinos por WhatsApp para enterarte apenas abra la inscripción:</p>
-              <form id="course-waitlist-form" class="form-stack">
-                <input type="email" required placeholder="tu@mail.com" class="waitlist-input" autocomplete="email" />
-                <button type="submit" class="btn btn-primary btn-block">Quiero que me avisen</button>
-              </form>
-              <div id="course-waitlist-feedback" class="form-feedback" hidden></div>
-              <a
-                href="https://wa.me/5493413683393?text=Hola%20Daniel!%20Quiero%20que%20me%20avises%20cuando%20salga%20el%20curso%20online"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline btn-block btn-sm"
-                style="margin-top:0.75rem;"
-              >
-                Avisarme por WhatsApp
-              </a>
-            </div>
-
-            <div class="sales-guarantee">
-              Mientras tanto, podés empezar hoy con nuestras <a href="/clases.html" class="text-highlight"><strong>clases online internacionales en vivo</strong></a> o presenciales en Rosario.
-            </div>
-          </aside>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section section-plum">
-      <div class="container container-narrow">
-        <header class="section-header">
-          <p class="eyebrow">PREGUNTAS DEL CURSO</p>
-          <h2 class="section-title">PREGUNTAS <span class="text-highlight">FRECUENTES</span></h2>
-        </header>
-        <div class="faq-list">
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cfaq-1">
-              <span>¿Cómo accedo después de pagar?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div id="cfaq-1" class="faq-panel" hidden>
-              <p>Apenas Mercado Pago confirma el pago, se activa tu acceso en "Mi curso" y te llega un mail de bienvenida con el enlace directo.</p>
+      <section class="section section-plum">
+        <div class="container container-narrow">
+          <header class="section-header">
+            <p class="eyebrow">PREGUNTAS DEL CURSO</p>
+            <h2 class="section-title">PREGUNTAS <span class="text-highlight">FRECUENTES</span></h2>
+          </header>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cfaq-1">
+                <span>¿Cómo accedo después de pagar?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div id="cfaq-1" class="faq-panel" hidden>
+                <p>Apenas Mercado Pago confirma el pago, se activa tu acceso en "Mi curso" y te llega un mail de bienvenida con el enlace directo.</p>
+              </div>
             </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cfaq-2">
-              <span>¿Necesito experiencia previa para hacer el curso?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div id="cfaq-2" class="faq-panel" hidden>
-              <p>No. Los módulos están ordenados paso a paso desde las bases de postura y respiración hasta técnica vocal moderna e interpretación.</p>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cfaq-2">
+                <span>¿Necesito experiencia previa para hacer el curso?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div id="cfaq-2" class="faq-panel" hidden>
+                <p>No. Los módulos están ordenados paso a paso desde las bases de postura y respiración hasta técnica vocal moderna e interpretación.</p>
+              </div>
             </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cfaq-3">
-              <span>¿Puedo verlo desde el celular?</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </button>
-            <div id="cfaq-3" class="faq-panel" hidden>
-              <p>Sí, toda la plataforma está pensada primero para celular y también funciona en tablet o computadora.</p>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cfaq-3">
+                <span>¿Puedo verlo desde el celular?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div id="cfaq-3" class="faq-panel" hidden>
+                <p>Sí, toda la plataforma está pensada primero para celular y también funciona en tablet o computadora.</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

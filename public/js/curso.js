@@ -1,5 +1,7 @@
 /* ==========================================================================
-   Página de venta del curso (/curso.html)
+   Página del Curso Online (/curso.html)
+   - No publicado (o sin D1 conectado): muestra SOLO "PRÓXIMAMENTE" + aviso
+   - Publicado en D1: muestra la página completa de venta con Mercado Pago
    ========================================================================== */
 
 (() => {
@@ -7,18 +9,18 @@
 
   window.DR.initSharedHeader();
 
-  const badgeEl = document.getElementById('course-badge');
+  const comingSoonView = document.getElementById('course-coming-soon');
+  const publishedView = document.getElementById('course-published-view');
+
   const titleEl = document.getElementById('course-title');
   const descEl = document.getElementById('course-desc');
   const priceEl = document.getElementById('course-price');
-  const priceHintEl = document.getElementById('course-price-hint');
   const buyBtn = document.getElementById('buy-course-btn');
   const buyFeedback = document.getElementById('buy-feedback');
   const termsWrap = document.getElementById('terms-check-wrap');
   const termsCheckbox = document.getElementById('terms-accept-checkbox');
   const verifyBanner = document.getElementById('verify-email-banner');
   const resendVerifyBtn = document.getElementById('resend-verify-btn');
-  const waitlistBox = document.getElementById('course-waitlist-box');
   const waitlistForm = document.getElementById('course-waitlist-form');
   const waitlistFeedback = document.getElementById('course-waitlist-feedback');
   const syllabusEl = document.getElementById('syllabus-list');
@@ -32,68 +34,60 @@
       const data = await window.DR.apiRequest('/api/course');
       const { course, modules } = data;
 
+      if (!course || !course.publicado) {
+        if (comingSoonView) comingSoonView.hidden = false;
+        if (publishedView) publishedView.hidden = true;
+        return;
+      }
+
+      // Curso publicado: mostrar página de venta completa
+      if (comingSoonView) comingSoonView.hidden = true;
+      if (publishedView) publishedView.hidden = false;
+
       if (titleEl) titleEl.textContent = course.titulo;
       if (descEl) descEl.textContent = course.descripcion;
+      if (priceEl) priceEl.textContent = window.DR.formatPrice(course.precio, course.moneda);
 
-      if (course.publicado) {
-        if (priceEl) priceEl.textContent = window.DR.formatPrice(course.precio, course.moneda);
-        if (priceHintEl) priceHintEl.textContent = 'Pago único en pesos argentinos vía Mercado Pago';
-        if (badgeEl) {
-          badgeEl.textContent = 'INSCRIPCIÓN ABIERTA';
-          badgeEl.classList.add('is-available');
-        }
-        if (buyBtn) {
-          buyBtn.hidden = false;
-          if (currentSession.enrolled) {
-            buyBtn.textContent = 'Ya tenés acceso · Ir a Mi curso';
-            if (termsWrap) termsWrap.hidden = true;
-          } else {
-            if (termsWrap) termsWrap.hidden = false;
-            if (currentSession.authenticated && !currentSession.user?.emailVerified && verifyBanner) {
-              verifyBanner.hidden = false;
-            }
+      if (buyBtn) {
+        if (currentSession.enrolled) {
+          buyBtn.textContent = 'Ya tenés acceso · Ir a Mi curso';
+          if (termsWrap) termsWrap.hidden = true;
+        } else {
+          if (termsWrap) termsWrap.hidden = false;
+          if (currentSession.authenticated && !currentSession.user?.emailVerified && verifyBanner) {
+            verifyBanner.hidden = false;
           }
         }
-        if (waitlistBox) waitlistBox.hidden = true;
-      } else {
-        if (priceEl) priceEl.textContent = 'PRÓXIMAMENTE';
-        if (priceHintEl) priceHintEl.textContent = 'Estamos preparando el lanzamiento del curso grabado';
-        if (badgeEl) {
-          badgeEl.textContent = 'PRÓXIMAMENTE';
-          badgeEl.classList.remove('is-available');
-        }
-        if (buyBtn) buyBtn.hidden = true;
-        if (termsWrap) termsWrap.hidden = true;
-        if (waitlistBox) waitlistBox.hidden = false;
       }
 
-      if (syllabusEl && modules.length) {
-        syllabusEl.innerHTML = modules
-          .map((mod) => {
-            const lessonsHtml = mod.lessons
-              .map(
-                (les, i) => `
-                <li>
-                  <span>${i + 1}. ${window.DR.escapeHtml(les.titulo)}</span>
-                  ${les.tienePdf ? '<span class="badge-mini">PDF incluido</span>' : ''}
-                </li>`
-              )
-              .join('');
-            return `
-              <article class="syllabus-module">
-                <h3>${window.DR.escapeHtml(mod.titulo)}</h3>
-                ${mod.descripcion ? `<p class="syllabus-module-desc">${window.DR.escapeHtml(mod.descripcion)}</p>` : ''}
-                <ul class="syllabus-lessons">${lessonsHtml}</ul>
-              </article>
-            `;
-          })
-          .join('');
+      if (syllabusEl) {
+        syllabusEl.innerHTML = modules.length
+          ? modules
+              .map((mod) => {
+                const lessonsHtml = mod.lessons
+                  .map(
+                    (les, i) => `
+                    <li>
+                      <span>${i + 1}. ${window.DR.escapeHtml(les.titulo)}</span>
+                      ${les.tienePdf ? '<span class="badge-mini">PDF incluido</span>' : ''}
+                    </li>`
+                  )
+                  .join('');
+                return `
+                  <article class="syllabus-module">
+                    <h3>${window.DR.escapeHtml(mod.titulo)}</h3>
+                    ${mod.descripcion ? `<p class="syllabus-module-desc">${window.DR.escapeHtml(mod.descripcion)}</p>` : ''}
+                    <ul class="syllabus-lessons">${lessonsHtml}</ul>
+                  </article>
+                `;
+              })
+              .join('')
+          : '<p class="body-text">El temario se actualizará muy pronto.</p>';
       }
     } catch {
-      // Si todavía no se conectó D1, mantenemos el estado limpio de "PRÓXIMAMENTE" y el temario base del HTML
-      if (badgeEl) badgeEl.textContent = 'PRÓXIMAMENTE';
-      if (priceEl) priceEl.textContent = 'PRÓXIMAMENTE';
-      if (waitlistBox) waitlistBox.hidden = false;
+      // Sin D1 conectado o error de red -> mantenemos solo la tarjeta limpia de PRÓXIMAMENTE
+      if (comingSoonView) comingSoonView.hidden = false;
+      if (publishedView) publishedView.hidden = true;
     }
   }
 
@@ -174,16 +168,20 @@
       });
       window.DR.showFeedback(waitlistFeedback, res.message, true);
       waitlistForm.reset();
-    } catch (err) {
-      window.DR.showFeedback(waitlistFeedback, err.message, false);
+    } catch {
+      // Si todavía no conectaste D1, ofrecemos el aviso inmediato por WhatsApp sin mostrar error técnico
+      window.DR.showFeedback(
+        waitlistFeedback,
+        'Para asegurarte el aviso ahora mismo, tocá el botón "Avisarme por WhatsApp" de abajo.',
+        true
+      );
     } finally {
       btn.disabled = false;
     }
   });
 
-  // Acordeón FAQ en /curso.html
-  const faqTriggers = Array.from(document.querySelectorAll('.faq-trigger'));
-  faqTriggers.forEach((trigger) => {
+  // Acordeón FAQ cuando el curso esté publicado
+  document.querySelectorAll('.faq-trigger').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
       const panel = document.getElementById(trigger.getAttribute('aria-controls') || '');
