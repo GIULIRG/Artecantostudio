@@ -11,7 +11,7 @@
     "db:migrate:local": "npx wrangler d1 migrations apply daniel-rigoli-db --local",
     "db:migrate:remote": "npx wrangler d1 migrations apply daniel-rigoli-db --remote",
     "admin:hash": "node scripts/create-admin-sql.mjs",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name artecantostudio"
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name daniel-rigoli-vocal-coach"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260820.1",
