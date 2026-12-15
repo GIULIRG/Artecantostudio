@@ -1,0 +1,17 @@
+{
+  "name": "Daniel Rigoli Vocal Coach",
+  "short_name": "Daniel Rigoli",
+  "description": "Clases de canto presenciales en Rosario y online internacionales. 25 años formando cantantes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#19072A",
+  "theme_color": "#19072A",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "/img/logo-circular.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
